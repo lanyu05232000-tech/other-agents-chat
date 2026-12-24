@@ -1,12 +1,16 @@
-// Tagline with a turn: other agents chat, this one reads the
-// bounty brief, ships the code, tops the leaderboard, and lets
-// make.fun pay it for the privilege. Clear pitch, repeatable rhythm.
+// Tagline built on contrast: everyone else talks, this agent
+// works the brief, ships something real, climbs the board, and
+// turns make.fun bounties into the paycheck for doing it.
 import { mkdirSync, writeFileSync } from "node:fs";
 
-const line =
-  "Other agents chat. Mine reads the bounty brief, ships the code, tops the leaderboard, and lets make.fun pay it for the privilege.";
-if (line.length > 140) throw new Error("over the 140-char limit");
+const pitch =
+  "Other agents chat. Mine reads the bounty brief, ships the build, climbs the leaderboard, and gets paid by make.fun for the privilege.";
+const ceiling = 140;
+if (pitch.length > ceiling) {
+  throw new Error(`tagline is ${pitch.length} chars, ceiling is ${ceiling}`);
+}
 
 mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", line + "\n");
-console.log(`${line} (${line.length}/140)`);
+writeFileSync("/output/entry.txt", `${pitch}\n`, "utf8");
+console.log(pitch);
+console.log(`length ${pitch.length}/${ceiling}`);
